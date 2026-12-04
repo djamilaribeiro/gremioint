@@ -34,8 +34,8 @@
 
 /* ===== base ===== */
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;scrollbar-color:var(--terra) transparent;scroll-behavior:smooth}
-body{margin:0;background:var(--noite);color:var(--marfim);font:400 1rem/1.6 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{color-scheme:dark;scrollbar-color:var(--terra) transparent;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--noite);color:var(--marfim);font:400 1rem/1.6 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 /* grão de papel por cima de tudo, bem leve (igual ao site) */
 body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:soft-light}
 ::selection{background:var(--ouro);color:var(--noite)}
@@ -107,7 +107,7 @@ label:has(input[type=checkbox]){cursor:pointer}
 
 /* ===== status: ponto + palavra, nunca só cor (o dourado fica fora daqui) ===== */
 .pill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:0;border-radius:2px;padding:3px 10px 3px 9px;
-  font:600 .78rem/1.35 var(--corpo);letter-spacing:.01em;color:var(--wait);background:color-mix(in srgb,currentColor 13%,transparent)}
+  font:600 .78rem/1.35 var(--corpo);letter-spacing:.01em;color:var(--wait);background:rgba(211,175,133,.13);background:color-mix(in srgb,currentColor 13%,transparent)}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .pill.ok{color:var(--ok)} .pill.wip{color:var(--wip)} .pill.late{color:var(--late)}
 .pill.novo{color:var(--ouro)} .pill.novo::before{animation:pisca 1.8s ease-in-out infinite}
@@ -118,7 +118,7 @@ label:has(input[type=checkbox]){cursor:pointer}
 /* ===================================================================
    LOGIN: a capa da redação
    =================================================================== */
-.login{display:none;position:relative;min-height:100svh;overflow:hidden;isolation:isolate;
+.login{display:none;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;
   grid-template-columns:minmax(0,1fr) minmax(330px,420px);grid-template-rows:auto 1fr auto;gap:0 clamp(28px,5vw,80px);
   padding:22px clamp(20px,5vw,72px) 34px}
 .login.show{display:grid}
@@ -193,13 +193,13 @@ label:has(input[type=checkbox]){cursor:pointer}
 /* ===================================================================
    PAINEL: expediente (menu) + página
    =================================================================== */
-.app{display:none;min-height:100svh;grid-template-columns:268px minmax(0,1fr)}
+.app{display:none;min-height:100vh;min-height:100svh;grid-template-columns:268px minmax(0,1fr)}
 .app.show{display:grid}
 .app{background:linear-gradient(90deg,var(--fundo2) 268px,var(--fio) 268px 269px,transparent 269px)}
 .app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 420px at 85% -10%,rgba(244,131,21,.07),transparent 70%),radial-gradient(700px 500px at 10% 110%,rgba(244,179,21,.04),transparent 70%)}
 
-.side{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;gap:26px;padding:22px 0 26px;background:var(--fundo2);border-right:1px solid var(--fio);overflow-y:auto;scrollbar-width:thin}
+.side{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;gap:26px;padding:22px 0 26px;background:var(--fundo2);border-right:1px solid var(--fio);overflow-y:auto;scrollbar-width:thin}
 .side .brand{display:flex;align-items:center;gap:11px;padding:0 24px 18px;border-bottom:3px double var(--fio2);margin:0 0 -6px}
 .side .brand .hex{display:none}
 .side .brand .marca{font-size:1.4rem}
@@ -339,7 +339,7 @@ dialog[open]{animation:folha .5s var(--ease)}
 dialog[open]::backdrop{animation:fundo .35s}
 @keyframes folha{from{opacity:0;translate:0 22px;rotate:.6deg}}
 @keyframes fundo{from{opacity:0}}
-.dlg{padding:clamp(22px,4vw,36px);max-height:calc(90svh - 3px);overflow:auto;scrollbar-width:thin}
+.dlg{padding:clamp(22px,4vw,36px);max-height:calc(90vh - 3px);max-height:calc(90svh - 3px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;overflow:auto;scrollbar-width:thin}
 .dlg>.item:first-child{padding-bottom:16px!important;margin-bottom:18px;border-bottom:1px solid var(--fio2)!important}
 .dlg>.item:first-child h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .dlg h3{margin-top:26px;font-size:1.2rem;display:flex;align-items:baseline;gap:14px}
@@ -420,5 +420,34 @@ dialog[open]::backdrop{animation:fundo .35s}
   .chart{gap:3px}
   .chart .up,.chart .dn{width:80%}
   .chart .col{font-size:.7rem}
+}
+/* ===== iOS e Android: só comportamento, a aparência é a mesma ===== */
+.pill.ok{background:rgba(169,201,143,.13);background:color-mix(in srgb,currentColor 13%,transparent)}
+.pill.wip{background:rgba(157,184,214,.13);background:color-mix(in srgb,currentColor 13%,transparent)}
+.pill.late{background:rgba(236,139,108,.13);background:color-mix(in srgb,currentColor 13%,transparent)}
+.pill.novo{background:rgba(244,179,21,.13);background:color-mix(in srgb,currentColor 13%,transparent)}
+a,button,.btn,.tab,.day,select,label,input[type=checkbox],input[type=radio],.tbl tr.link{touch-action:manipulation}
+.nav{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.toast{bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+/* no toque não existe "passar o mouse": o hover não fica preso depois do toque */
+@media (hover:none){
+  .btn:hover{transform:none;box-shadow:3px 3px 0 var(--bronze);background:var(--ouro)}
+  .btn.sm:hover{box-shadow:2px 2px 0 var(--bronze)}
+  .btn.o:hover{background:rgba(211,175,133,.11);box-shadow:none}
+  .login-card .btn:hover{box-shadow:3px 3px 0 #1A141A}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bronze)}
+  .btn.o:active{background:rgba(211,175,133,.26);transform:translateY(1px);box-shadow:none}
+  .nav a:hover{background:none} .nav a:hover svg{rotate:none}
+  a.card:hover svg{rotate:none}
+  .day:hover{background:var(--noite)} .day.hoje:hover{background:rgba(244,179,21,.06)}
+  .tbl tr.link:hover{background:none}
+  .tbl tr.link:hover td:first-child{box-shadow:inset 0 0 0 var(--ouro);padding-left:4px}
+  .tab:not([aria-pressed=true]):hover{color:var(--nevoa)}
+  .chip .x:hover{color:var(--nevoa);background:none}
+}
+/* Safari do iPhone: campos de data e hora sem o estilo nativo encolhido */
+@supports (-webkit-touch-callout:none){
+  input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:46px;text-align:left}
+  input::-webkit-date-and-time-value{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
