@@ -175,6 +175,10 @@ label:has(input[type=checkbox]){cursor:pointer}
 .login.show .login-card{animation:pousa .9s .35s var(--ease) backwards}
 
 .lrow .marca{font-style:normal}
+@media (max-width:1240px) and (min-width:981px){
+  .capa{grid-template-columns:minmax(0,1fr)}
+  .arco{display:none}
+}
 @media (max-width:980px){
   .login{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:16px 18px 24px}
   .capa{grid-template-columns:minmax(0,1fr);padding-top:18px}
