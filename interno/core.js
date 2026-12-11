@@ -14,13 +14,7 @@ if (window.top !== window.self) {
   throw new Error('Painel aberto dentro de outra página.');
 }
 
-// Sessão só vive enquanto a aba/janela estiver aberta (sessionStorage), nunca fica salva no computador.
-// Assim, quem entra num PC da escola ou numa guia anônima não deixa o painel aberto para o próximo.
-// Sessões antigas salvas em localStorage (versões anteriores) são apagadas aqui.
-try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (_) {}
-const db = supabase.createClient(GREMIO.url, GREMIO.anonKey, {
-  auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
-});
+const db = supabase.createClient(GREMIO.url, GREMIO.anonKey);   // login fica salvo no navegador até clicar em Sair
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
@@ -114,16 +108,6 @@ $('#loginForm').addEventListener('submit', async e => {
 
 $('#sairBtn').addEventListener('click', () => db.auth.signOut());
 db.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { ctx.user = null; ctx.papeis = new Set(); mostrarLogin(); } });
-
-// Sem mexer no painel por 30 minutos: sai sozinho (computador esquecido aberto).
-(() => {
-  const LIMITE = 30 * 60 * 1000; let ultimo = Date.now();
-  const mexeu = () => { ultimo = Date.now(); };
-  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, mexeu, { passive: true, capture: true }));
-  const conferir = () => { if (ctx.user && Date.now() - ultimo > LIMITE) { ctx.user = null; db.auth.signOut(); toast('Você saiu por ficar 30 minutos sem usar o painel.'); } };
-  setInterval(conferir, 60 * 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) conferir(); });
-})();
 
 /* ---------- ano letivo e tema ---------- */
 (() => {
