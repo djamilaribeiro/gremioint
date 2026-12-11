@@ -6,6 +6,14 @@
    verdade são as regras (RLS) do banco, em sql/.
    ===================================================================== */
 
+// O painel nunca roda dentro de outro site (moldura): evita que alguém esconda o painel
+// debaixo de uma página falsa para fazer a diretoria clicar sem ver.
+if (window.top !== window.self) {
+  document.documentElement.style.display = 'none';
+  try { window.top.location.replace(window.location.href); } catch (_) {}
+  throw new Error('Painel aberto dentro de outra página.');
+}
+
 const db = supabase.createClient(GREMIO.url, GREMIO.anonKey);
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
